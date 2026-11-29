@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Accept Windows error variants for utime with a trailing slash 2026-11-27T05:37:06Z
-ENV RUBY_REVISION=7ea7b74f6c2b29ea7e12e2afc735446dfa27951c
+# REV: [PRISM] Handle forward into rescue 2026-11-29T02:09:06Z
+ENV RUBY_REVISION=47f594b567f8db5e785cebea8e30438674572aea
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
