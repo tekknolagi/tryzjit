@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [PRISM] Handle forward into rescue 2026-11-29T02:09:06Z
-ENV RUBY_REVISION=47f594b567f8db5e785cebea8e30438674572aea
+# REV: Do not make the Regexp of a shareable MatchData shareable 2026-11-30T05:03:07Z
+ENV RUBY_REVISION=5be9d22524c5dccf5b8cf8cca738c840d65a6ea8
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
