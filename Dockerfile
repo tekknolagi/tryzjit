@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Do not make the Regexp of a shareable MatchData shareable 2026-11-30T05:03:07Z
-ENV RUBY_REVISION=5be9d22524c5dccf5b8cf8cca738c840d65a6ea8
+# REV: Fix missing write barrier in Thread::Queue#initialize 2026-12-01T05:06:20Z
+ENV RUBY_REVISION=fb69fe293b0aeba0dc8f86a5b2ceb153ac4e5173
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
