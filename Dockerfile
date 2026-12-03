@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Fix missing write barrier in Thread::Queue#initialize 2026-12-01T05:06:20Z
-ENV RUBY_REVISION=fb69fe293b0aeba0dc8f86a5b2ceb153ac4e5173
+# REV: [ruby/net-http] Accept ECONNABORTED in test_keep_alive_server_close 2026-12-03T05:00:57Z
+ENV RUBY_REVISION=99572cefa277932785c20e9c81da4e82aafa0320
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
