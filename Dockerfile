@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [ruby/net-http] Accept ECONNABORTED in test_keep_alive_server_close 2026-12-03T05:00:57Z
-ENV RUBY_REVISION=99572cefa277932785c20e9c81da4e82aafa0320
+# REV: [DOC] Fix doc for String#@- 2026-12-04T05:00:10Z
+ENV RUBY_REVISION=9d61f1daca66de34bd028af4e17360cf3e87a2da
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
