@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [DOC] Fix example in Math.ldexp 2026-12-05T05:57:41Z
-ENV RUBY_REVISION=340143472e6b843c0690922e07f1625bb8a6c580
+# REV: [Feature #22549] Add String#bit_put (#20270) 2026-12-06T05:24:22Z
+ENV RUBY_REVISION=4f9356cb0125f19e65a8724cf640e18cc9394a9e
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
