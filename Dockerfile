@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [Feature #22549] Add String#bit_put (#20270) 2026-12-06T05:24:22Z
-ENV RUBY_REVISION=4f9356cb0125f19e65a8724cf640e18cc9394a9e
+# REV: win32: Close the handle when check_valid_dir() rejects the path 2026-12-07T02:59:37Z
+ENV RUBY_REVISION=526334f8fc560ee13a13649b9534266f95a165f3
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
