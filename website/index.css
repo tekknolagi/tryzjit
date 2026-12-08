@@ -106,6 +106,30 @@ html {
     background: #000;
 }
 
+#execute-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+#vm-status {
+    padding: 0 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+#program-output {
+    max-height: 20vh;
+    overflow: auto;
+    margin: 6px 12px 0;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre-wrap;
+}
+
+#program-output:empty {
+    display: none;
+}
+
 .no-functions {
     padding: 20px;
     color: #856404;

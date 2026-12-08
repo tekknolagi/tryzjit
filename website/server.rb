@@ -82,6 +82,8 @@ def serve_static_file(path)
   content_type = case File.extname(file_path)
   when '.html' then 'text/html'
   when '.js' then 'application/javascript'
+  when '.mjs' then 'text/javascript'
+  when '.wasm' then 'application/wasm'
   when '.css' then 'text/css'
   when '.json' then 'application/json'
   else 'application/octet-stream'
