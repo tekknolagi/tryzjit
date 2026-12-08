@@ -19,21 +19,18 @@ TARGET=aarch64-unknown-linux-musl
 UNKERNEL_VERSION=0.3.0-261130-3ef745b
 UNKERNEL_SHA512=ba4819aabbe45c2aba675bc4c7573a95bc667bc0fcee9bdb4c711767d7803ea9258361a4a00ea3a22d8807276857fd99e0c818c0f20957cb8e418dc5c032c83c
 
-if [ -z "${BROWSER_BUILD_REVISION:-}" ]; then
-  # Arguments travel in the environment: they don't survive `nix shell --command` reliably.
-  export BROWSER_BUILD_REVISION=${1:?usage: browser/build.sh RUBY_REVISION [OUT_DIR]}
-  BROWSER_BUILD_OUT=${2:-$(dirname "$0")/../website/browser}
-  mkdir -p "$BROWSER_BUILD_OUT"
-  BROWSER_BUILD_OUT=$(cd "$BROWSER_BUILD_OUT" && pwd)
-  export BROWSER_BUILD_OUT
+if [ -z "${IN_BROWSER_BUILD_SHELL:-}" ]; then
+  export IN_BROWSER_BUILD_SHELL=1
   exec nix --extra-experimental-features 'nix-command flakes' shell \
     "$NIXPKGS#pkgsCross.aarch64-multiplatform-musl.stdenv.cc" \
     "$NIXPKGS#"{gcc,rustup,ruby,autoconf,gnumake,bison,git,curl,gnutar,gzip,coreutils,cacert} \
-    --command bash "$0"
+    --command bash "$0" "$@"
 fi
 
-revision=$BROWSER_BUILD_REVISION
-out=$BROWSER_BUILD_OUT
+revision=${1:?usage: browser/build.sh RUBY_REVISION [OUT_DIR]}
+out=${2:-$(dirname "$0")/../website/browser}
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
 work=${BROWSER_BUILD_DIR:-$(mktemp -d)}
 export SSL_CERT_FILE=${SSL_CERT_FILE:-$(dirname "$(command -v curl)")/../etc/ssl/certs/ca-bundle.crt}
 

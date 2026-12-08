@@ -34,7 +34,7 @@ The Docker build does this in its `browser` stage. To try it locally (needs
 Nix), run:
 
 ```bash
-browser/build.sh "$(sed -n 's/^ENV RUBY_REVISION=//p' Dockerfile)"
+browser/build.sh "$(grep -m1 '^ENV RUBY_REVISION=' Dockerfile | cut -d= -f2)"
 ruby website/server.rb
 ```
 
