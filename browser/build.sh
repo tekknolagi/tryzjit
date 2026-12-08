@@ -23,7 +23,7 @@ if [ -z "${IN_BROWSER_BUILD_SHELL:-}" ]; then
   export IN_BROWSER_BUILD_SHELL=1
   exec nix --extra-experimental-features 'nix-command flakes' shell \
     "$NIXPKGS#pkgsCross.aarch64-multiplatform-musl.stdenv.cc" \
-    "$NIXPKGS#"{gcc,rustup,ruby,autoconf,gnumake,bison,git,curl,gnutar,gzip,coreutils,cacert} \
+    "$NIXPKGS#"{gcc,rustup,ruby,autoconf,gnumake,bison,git,curl,gnutar,gzip,coreutils,gnused,gnugrep,gawk,findutils,diffutils,which,cacert} \
     --command bash "$0" "$@"
 fi
 
