@@ -28,11 +28,21 @@ USER root
 RUN make install
 USER user
 
+# For compiling in the browser: Ruby+ZJIT cross-compiled as a static
+# aarch64-linux-musl binary, plus unkernel (Linux compiled to WebAssembly) to
+# run it in the page. new-details.sh updates this RUBY_REVISION too.
+FROM nixos/nix as browser
+ENV RUBY_REVISION=907db7b027cf38c225445f53af4551c412c251ec
+WORKDIR /app
+COPY browser/build.sh browser/build.sh
+RUN bash browser/build.sh "$RUBY_REVISION" /out
+
 FROM ubuntu:24.04 as server_builder
 
 FROM server_builder as explorer
 COPY --from=build /usr/local /usr/local
 COPY website/ /app/website
+COPY --from=browser /out/ /app/website/browser/
 WORKDIR /app
 EXPOSE 8081
 ENTRYPOINT ["ruby", "website/server.rb"]
