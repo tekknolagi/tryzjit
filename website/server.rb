@@ -6,8 +6,22 @@ require 'json'
 require 'tmpdir'
 require 'fileutils'
 require 'open3'
+require 'cgi/escape'
 
 STATIC_DIR = File.join(__dir__)
+
+def escape_mir_opcodes(func)
+  (func['passes'] || []).each do |pass|
+    (pass.dig('mir', 'blocks') || []).each do |block|
+      (block['instructions'] || []).each do |insn|
+        opcode = insn['opcode']
+        next unless opcode.is_a?(String)
+        insn['opcode'] = CGI.escapeHTML(opcode)
+      end
+    end
+  end
+  func
+end
 
 def handle_execute(body)
   timestamp = (Time.now.to_f * 1_000_000_000).to_i
@@ -50,7 +64,7 @@ def handle_execute(body)
     functions << File.read(file_path)
   end
 
-  functions.map! { |f| JSON.parse(f) }
+  functions.map! { |f| escape_mir_opcodes(JSON.parse(f)) }
   # Sort user-defined functions first; builtins and gem functions last
   functions.sort_by! do |func|
     name = func['name'] || ''
@@ -70,7 +84,7 @@ def handle_execute(body)
 
   [200, { 'Content-Type' => 'application/json' }, JSON.generate(result)]
 rescue => e
-  [500, { 'Content-Type' => 'application/json' }, JSON.generate({ error: e.message })]
+  [500, { 'Content-Type' => 'application/json' }, JSON.generate({ error: CGI.escapeHTML(e.message) })]
 end
 
 def serve_static_file(path)
