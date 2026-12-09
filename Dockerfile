@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Mark the `p->debug` checks in parse.y with `UNLIKELY` (#20556) 2026-12-08T05:53:52Z
-ENV RUBY_REVISION=907db7b027cf38c225445f53af4551c412c251ec
+# REV: Update default gems list at cff4c8db7804a1b59c7295d180ffb4 [ci skip] 2026-12-09T05:19:40Z
+ENV RUBY_REVISION=8dd9e866bc43f7b3d5fce87bf90e88fac0506482
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
