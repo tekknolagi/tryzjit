@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Update default gems list at cff4c8db7804a1b59c7295d180ffb4 [ci skip] 2026-12-09T05:19:40Z
-ENV RUBY_REVISION=8dd9e866bc43f7b3d5fce87bf90e88fac0506482
+# REV: Fix ISeq#to_a on an iseq without instructions 2026-12-10T04:59:20Z
+ENV RUBY_REVISION=9c986d4fe5a3c60b7a7c2be1926d35ada6a744d3
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
