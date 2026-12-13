@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [DOC] Fix example for IO#isatty 2026-12-12T05:30:00Z
-ENV RUBY_REVISION=8c2de369760ded5554f3e057ec1a75062cded42d
+# REV: [DOC] Fix documentation about it in Proc 2026-12-13T00:05:57Z
+ENV RUBY_REVISION=95ccd987cd061b978ec6334375b96e532da716fd
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
