@@ -10,19 +10,6 @@ require 'cgi/escape'
 
 STATIC_DIR = File.join(__dir__)
 
-def escape_mir_opcodes(func)
-  (func['passes'] || []).each do |pass|
-    (pass.dig('mir', 'blocks') || []).each do |block|
-      (block['instructions'] || []).each do |insn|
-        opcode = insn['opcode']
-        next unless opcode.is_a?(String)
-        insn['opcode'] = CGI.escapeHTML(opcode)
-      end
-    end
-  end
-  func
-end
-
 def handle_execute(body)
   timestamp = (Time.now.to_f * 1_000_000_000).to_i
   file_name = "#{timestamp}_#{Process.pid}.rb"
@@ -64,7 +51,7 @@ def handle_execute(body)
     functions << File.read(file_path)
   end
 
-  functions.map! { |f| escape_mir_opcodes(JSON.parse(f)) }
+  functions.map! { |f| JSON.parse(f) }
   # Sort user-defined functions first; builtins and gem functions last
   functions.sort_by! do |func|
     name = func['name'] || ''

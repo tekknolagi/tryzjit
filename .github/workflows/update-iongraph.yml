@@ -1,0 +1,44 @@
+name: Update iongraph
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update_iongraph:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      # Fails if a patch in iongraph/patches no longer applies; see iongraph/README.md.
+      - name: Rebuild iongraph from upstream main
+        run: iongraph/update.sh --latest
+
+      - name: Open PR if changed
+        run: |
+          git diff --quiet && exit 0
+          source iongraph/UPSTREAM
+          branch=update-iongraph
+          git config user.name "github-actions[bot]"
+          git config user.email "github@bernsteinbear.com"
+          git switch -C "$branch"
+          git add iongraph/UPSTREAM website/vendor/iongraph.js website/vendor/iongraph.css
+          git commit -m "Update iongraph to ${IONGRAPH_COMMIT:0:7}"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$branch" --base trunk \
+              --title "Update iongraph to ${IONGRAPH_COMMIT:0:7}" \
+              --body "Automated rebuild of website/vendor/iongraph.* from upstream ${IONGRAPH_COMMIT} plus iongraph/patches. Check that vNNN operands are still clickable before merging."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

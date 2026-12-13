@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Max Bernstein <ruby@bernsteinbear.com>
+Date: Sun, 13 Dec 2026 16:00:42 -0500
+Subject: [PATCH] Support ZJIT-style vNNN instruction references
+
+ZJIT prints instruction references as v123 instead of Ion's Name#123.
+Make both clickable, and display MIR/LIR instruction numbers as vNNN.
+
+diff --git a/src/Graph.ts b/src/Graph.ts
+index 09e5071..d7ddab8 100644
+--- a/src/Graph.ts
++++ b/src/Graph.ts
+@@ -1414,25 +1414,26 @@ export class Graph {
+ 
+     const num = document.createElement("td");
+     num.classList.add("ig-ins-num");
+-    num.innerText = String(ins.id);
++    num.innerText = `v${ins.id}`; // ZJIT names instructions vNNN
+     row.appendChild(num);
+ 
+     const opcode = document.createElement("td");
+-    const pieces = prettyOpcode.split(/([A-Za-z0-9_]+)#(\d+)/);
+-    for (let i = 0; i < pieces.length; i += 3) {
+-      const plain = pieces[i];
+-      const insName: string | undefined = pieces[i + 1];
+-      const insID: string | undefined = pieces[i + 2];
++    // Instruction references are printed as `Name#123` by Ion and as `v123`
++    // by ZJIT. Accept both, and render the reference text unchanged.
++    let lastIndex = 0;
++    for (const match of prettyOpcode.matchAll(/([A-Za-z0-9_]+)#(\d+)|\bv(\d+)\b/g)) {
++      const index = match.index!;
++      opcode.appendChild(document.createTextNode(prettyOpcode.slice(lastIndex, index)));
+ 
+-      opcode.appendChild(document.createTextNode(plain));
+-      if (insName) {
+-        const ins = document.createElement("span");
+-        ins.classList.add("ig-use", "ig-highlightable");
+-        ins.setAttribute("data-ig-use", `${insID}`);
+-        ins.innerText = `${insName}#${insID}`;
+-        opcode.appendChild(ins);
+-      }
++      const ins = document.createElement("span");
++      ins.classList.add("ig-use", "ig-highlightable");
++      ins.setAttribute("data-ig-use", match[2] ?? match[3]);
++      ins.innerText = match[0];
++      opcode.appendChild(ins);
++
++      lastIndex = index + match[0].length;
+     }
++    opcode.appendChild(document.createTextNode(prettyOpcode.slice(lastIndex)));
+     row.appendChild(opcode);
+ 
+     const type = document.createElement("td");
+@@ -1475,7 +1476,7 @@ export class Graph {
+ 
+     const num = document.createElement("td");
+     num.classList.add("ig-ins-num");
+-    num.innerText = String(ins.id);
++    num.innerText = `v${ins.id}`; // ZJIT names instructions vNNN
+     row.appendChild(num);
+ 
+     const opcode = document.createElement("td");
