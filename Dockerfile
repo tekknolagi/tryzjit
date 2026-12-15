@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Fix rb_str_no_gvl_safe_acquire returning strings in the GC heap 2026-12-14T05:01:23Z
-ENV RUBY_REVISION=8fc578a370e43ebe7ce548f4d640908971ae757a
+# REV: Update the capacity when `String#initialize` keeps its heap buffer 2026-12-15T05:51:44Z
+ENV RUBY_REVISION=e777ff43ade4733ab86fe672ae47628de0f616b2
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
