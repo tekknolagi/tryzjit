@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Update the capacity when `String#initialize` keeps its heap buffer 2026-12-15T05:51:44Z
-ENV RUBY_REVISION=e777ff43ade4733ab86fe672ae47628de0f616b2
+# REV: [DOC] Fix block return value doc for Range#max 2026-12-16T05:34:29Z
+ENV RUBY_REVISION=2f34f6a28a33fd88858f26975fcced5a745ccd28
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
