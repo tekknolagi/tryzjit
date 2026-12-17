@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [DOC] Fix block return value doc for Range#max 2026-12-16T05:34:29Z
-ENV RUBY_REVISION=2f34f6a28a33fd88858f26975fcced5a745ccd28
+# REV: Extend the GCC 15 LTO step timeout to 15 minutes 2026-12-17T05:59:29Z
+ENV RUBY_REVISION=813dc2d581f72148a47ec8ace5323e2f11b2a8de
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
