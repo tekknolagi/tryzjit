@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Extend the GCC 15 LTO step timeout to 15 minutes 2026-12-17T05:59:29Z
-ENV RUBY_REVISION=813dc2d581f72148a47ec8ace5323e2f11b2a8de
+# REV: Use a real String as the key of String#gsub when String#eql? is redefined 2026-12-18T05:58:46Z
+ENV RUBY_REVISION=46286febe8107a4d5c4181f12e432c64a1a8fa4b
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
