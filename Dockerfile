@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Use a real String as the key of String#gsub when String#eql? is redefined 2026-12-18T05:58:46Z
-ENV RUBY_REVISION=46286febe8107a4d5c4181f12e432c64a1a8fa4b
+# REV: ZJIT: x64: Use Assembler::has_reg in emit_csel (#20941) 2026-12-19T04:16:38Z
+ENV RUBY_REVISION=b94c1066fe7cf92ad394d931fb424de3fd5acc9a
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
