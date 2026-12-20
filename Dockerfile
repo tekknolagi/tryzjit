@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: ZJIT: x64: Use Assembler::has_reg in emit_csel (#20941) 2026-12-19T04:16:38Z
-ENV RUBY_REVISION=b94c1066fe7cf92ad394d931fb424de3fd5acc9a
+# REV: [doc] hide struct packing macros from Doxygen 2026-12-20T05:55:18Z
+ENV RUBY_REVISION=c1ff56b8976800c1ea04dd48e1e3922332864c78
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
