@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [doc] hide struct packing macros from Doxygen 2026-12-20T05:55:18Z
-ENV RUBY_REVISION=c1ff56b8976800c1ea04dd48e1e3922332864c78
+# REV: Handle imemo_fields in object ID 2026-12-21T05:59:17Z
+ENV RUBY_REVISION=3aeba0d0cb4a73d62445d4fb69b22498e5b98205
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
