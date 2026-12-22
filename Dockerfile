@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Handle imemo_fields in object ID 2026-12-21T05:59:17Z
-ENV RUBY_REVISION=3aeba0d0cb4a73d62445d4fb69b22498e5b98205
+# REV: Fix crash in ARGF when stdin reassigned 2026-12-22T04:48:01Z
+ENV RUBY_REVISION=5dea178c2d82d3d5de85b9aad526edc434f13af7
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
