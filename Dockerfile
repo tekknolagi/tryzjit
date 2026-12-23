@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Fix crash in ARGF when stdin reassigned 2026-12-22T04:48:01Z
-ENV RUBY_REVISION=5dea178c2d82d3d5de85b9aad526edc434f13af7
+# REV: Free the grapheme cluster regexp when the match is interrupted 2026-12-23T06:02:20Z
+ENV RUBY_REVISION=689f8c1c118054aebca97a07200f3ea40877a7c7
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
