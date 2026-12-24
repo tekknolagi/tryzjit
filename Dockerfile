@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Free the grapheme cluster regexp when the match is interrupted 2026-12-23T06:02:20Z
-ENV RUBY_REVISION=689f8c1c118054aebca97a07200f3ea40877a7c7
+# REV: [DOC] Update NEWS.md with mergesort in Array/Enumerable 2026-12-24T04:40:02Z
+ENV RUBY_REVISION=4918b3340749fb6aa7495c8977be14b55d82918c
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
