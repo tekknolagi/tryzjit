@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [DOC] Update NEWS.md with mergesort in Array/Enumerable 2026-12-24T04:40:02Z
-ENV RUBY_REVISION=4918b3340749fb6aa7495c8977be14b55d82918c
+# REV: Do not forward keywords from ARGF.read to a non-IO stdin 2026-12-25T05:05:35Z
+ENV RUBY_REVISION=564158c7265e428b2de4c303bec94b01fdc5b141
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
