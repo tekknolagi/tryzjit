@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Do not forward keywords from ARGF.read to a non-IO stdin 2026-12-25T05:05:35Z
-ENV RUBY_REVISION=564158c7265e428b2de4c303bec94b01fdc5b141
+# REV: [doc] Limit Doxygen input to include/ and main.c 2026-12-26T05:25:49Z
+ENV RUBY_REVISION=193e3d3ff0ff4ad0a9d8407299fbf2c04aa8bd71
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
