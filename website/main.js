@@ -128,13 +128,14 @@ async function executeCode(e) {
   const callThreshold = Number.isFinite(parsed) ? parsed : 2;
 
   try {
-    const response = await fetch("/execute", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, callThreshold }),
-    });
-
-    const result = await response.json();
+    const button = document.getElementById("execute-btn");
+    button.disabled = true;
+    let result;
+    try {
+      result = await runCode(code, callThreshold);
+    } finally {
+      button.disabled = false;
+    }
     const iongraphRoot = document.getElementById("iongraph-root");
     const errorBox = document.getElementById("ui-error");
     iongraphRoot.style.display = "";
@@ -157,6 +158,70 @@ async function executeCode(e) {
     console.error("Error executing code:", error);
     return null;
   }
+}
+
+// Compile in the browser when we can: Ruby+ZJIT for aarch64 Linux runs under
+// unkernel (Linux compiled to WebAssembly) in this page, so nothing goes to the
+// server and ZJIT's real arm64 backend does the compiling. Otherwise (no JSPI,
+// or browser/build.sh hasn't been run), fall back to POST /execute.
+// ?server=1 forces the server.
+async function readRuby(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  let bytes = new Uint8Array(await response.arrayBuffer());
+  // Only gunzip if the server didn't already (Content-Encoding).
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  return bytes;
+}
+
+function setStatus(text) {
+  document.getElementById("vm-status").textContent = text;
+}
+
+async function startBrowserRunner() {
+  if (new URLSearchParams(window.location.search).has("server")) {
+    throw new Error("?server=1");
+  }
+  const { createKernel, MemoryFs, checkSupport } = await import("./browser/unkernel/web.mjs");
+  const support = await checkSupport();
+  if (!support.ok) throw new Error(support.problems.join("; "));
+  const { ZjitRunner } = await import("./zjit-runner.js");
+  setStatus("Downloading Ruby+ZJIT for aarch64 Linux...");
+  const rubyBytes = await readRuby("browser/ruby.gz");
+  setStatus("Booting Linux in this page (unkernel)...");
+  const runner = new ZjitRunner({ createKernel, MemoryFs, rubyBytes });
+  const started = performance.now();
+  await runner.boot();
+  setStatus(`Compiling in your browser: Linux and Ruby+ZJIT booted in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
+  return runner;
+}
+
+const browserRunner = startBrowserRunner().catch((error) => {
+  console.info("Compiling on the server:", error);
+  setStatus(`Compiling on the server (${error.message}).`);
+  return null;
+});
+
+async function runCode(code, callThreshold) {
+  const runner = await browserRunner;
+  if (runner) {
+    const result = await runner.execute(code, { callThreshold });
+    if (result.elapsedMs !== undefined) {
+      setStatus(`Compiled in your browser: Ruby ran for ${(result.elapsedMs / 1000).toFixed(2)}s on an emulated arm64 CPU.`);
+    }
+    document.getElementById("program-output").textContent =
+      result.error ? "" : `${result.stdout || ""}${result.stderr || ""}`;
+    return result;
+  }
+  const response = await fetch("/execute", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, callThreshold }),
+  });
+  return await response.json();
 }
 
 function setupResizableGutter() {
