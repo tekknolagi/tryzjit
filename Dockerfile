@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [doc] Limit Doxygen input to include/ and main.c 2026-12-26T05:25:49Z
-ENV RUBY_REVISION=193e3d3ff0ff4ad0a9d8407299fbf2c04aa8bd71
+# REV: [DOC] Fix invalid example in Proc#lambda? 2026-12-27T05:57:02Z
+ENV RUBY_REVISION=16cf415691fe8c21cc241f6ee4ecfd695c543fcb
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
