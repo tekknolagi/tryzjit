@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [DOC] Fix invalid example in Proc#lambda? 2026-12-27T05:57:02Z
-ENV RUBY_REVISION=16cf415691fe8c21cc241f6ee4ecfd695c543fcb
+# REV: Fix leaks in Dir.glob and File.fnmatch on invalid bytes 2026-12-28T01:57:07Z
+ENV RUBY_REVISION=9a767755cb013123d0b52d530299a767bc17e5a4
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
