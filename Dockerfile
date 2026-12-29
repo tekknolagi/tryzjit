@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: Fix leaks in Dir.glob and File.fnmatch on invalid bytes 2026-12-28T01:57:07Z
-ENV RUBY_REVISION=9a767755cb013123d0b52d530299a767bc17e5a4
+# REV: [ruby/rubygems] Replace rspec-mocks with a small stub helper in the Bundler specs 2026-12-29T04:43:22Z
+ENV RUBY_REVISION=676f7f237df44a8027d6c334b3fc77d9c7e3c7fd
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
