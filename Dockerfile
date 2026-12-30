@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [ruby/rubygems] Replace rspec-mocks with a small stub helper in the Bundler specs 2026-12-29T04:43:22Z
-ENV RUBY_REVISION=676f7f237df44a8027d6c334b3fc77d9c7e3c7fd
+# REV: [DOC] Fix two file paths in yjit.md (#21225) 2026-12-30T05:14:54Z
+ENV RUBY_REVISION=a7c1c76e573a775fb11c7b8d99b60b749c921d8f
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
