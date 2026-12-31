@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [DOC] Fix two file paths in yjit.md (#21225) 2026-12-30T05:14:54Z
-ENV RUBY_REVISION=a7c1c76e573a775fb11c7b8d99b60b749c921d8f
+# REV: [ruby/stringio] Use the external encoding in `StringIO#getc` on 2026-12-31T03:05:53Z
+ENV RUBY_REVISION=990e1cfca19e8802cc980764153a73fc81b31b47
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
