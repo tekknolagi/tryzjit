@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [ruby/stringio] Use the external encoding in `StringIO#getc` on 2026-12-31T03:05:53Z
-ENV RUBY_REVISION=990e1cfca19e8802cc980764153a73fc81b31b47
+# REV: [ruby/rubygems] Count the opened gems without RSpec mocks 2027-01-01T03:58:32Z
+ENV RUBY_REVISION=dda9ad89a3bdba657d49da67d8699c428f331bbc
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
