@@ -14,8 +14,8 @@ RUN rustup default 1.85
 
 FROM builder as build
 WORKDIR /app
-# REV: [ruby/rubygems] Count the opened gems without RSpec mocks 2027-01-01T03:58:32Z
-ENV RUBY_REVISION=dda9ad89a3bdba657d49da67d8699c428f331bbc
+# REV: [ruby/rubygems] Test Bundler against the RubyGems of Ruby 4.0 and 4.1 2027-01-02T05:12:44Z
+ENV RUBY_REVISION=e65fc070917ee4f3e1a91dd250c5bd8789d2b5aa
 RUN git init ruby
 WORKDIR /app/ruby
 RUN git remote add origin https://github.com/ruby/ruby.git
